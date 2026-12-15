@@ -11,7 +11,7 @@ app.post("/notes", (req, res) => {
   notes.push(req.body);
 
   console.log(notes);
-  res.send("note Created");
+  res.send("note created");
 });
 
 //  get the data from the server
@@ -20,17 +20,21 @@ app.get("/notes", (req, res) => {
 });
 
 // delete the notes
-// request params
+
 app.delete("/notes/:index", (req, res) => {
-  console.log(req.params.index);
-  console.log("the note Delete");
+  // used (delete) for an delete an notes
+  delete notes[req.params.index]; // req.params.index give the exact index that need to delete
+  res.send("The notes deleted");
 });
 
+// edit the notes
+// we need to update the description
 app.patch("/notes/:index", (req, res) => {
+  // (req.body contain the -> description)
   notes[req.params.index].description = req.body.description;
-   notes[req.params.index].title = req.body.title;
+  notes[req.params.index].title = req.body.title;
 
-  res.send("Note updated successfully");
+  res.send("The data is modify sussefully");
 });
 
 module.exports = app;
