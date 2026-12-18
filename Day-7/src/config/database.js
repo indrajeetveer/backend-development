@@ -1,16 +1,14 @@
 const mongoose = require("mongoose");
 
-function connectToDb() {
+function connectToDataBase() {
   mongoose
-    .connect(
-      "mongodb+srv://indrajeet:XVTyC1YjfY6XIJkY@cluster0.otmhl2n.mongodb.net/Day-7",
-    )
+    .connect(process.env.MONGO_URL)
     .then(() => {
-      console.log("The database is connect");
+      console.log("The dataBase is connected");
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
     });
 }
 
-module.exports = connectToDb;
+module.exports = connectToDataBase;

@@ -1,8 +1,9 @@
+require("dotenv").config();
 const app = require("./src/app");
-const connectToDb = require("./src/config/database");
+const connectToDataBase = require("./src/config/database");
 
-connectToDb();
+connectToDataBase();
 
 app.listen(3000, () => {
-  console.log("The serever is running");
+  console.log("The server is running in the port 3000");
 });
