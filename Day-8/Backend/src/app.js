@@ -2,10 +2,12 @@ const express = require("express");
 const notesModel = require("./model/notes.model");
 const { get } = require("mongoose");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.use(express.static("./public"));
 
 // store the user data in an database
 app.post("/api/notes", async (req, res) => {
@@ -65,6 +67,12 @@ app.patch("/api/notes/:id", async (req, res) => {
     message: "The notes description is update",
     updateData,
   });
+});
+
+// wildcard api
+console.log(__dirname);
+app.use("*name", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "/public/index.html"));
 });
 
 module.exports = app;
