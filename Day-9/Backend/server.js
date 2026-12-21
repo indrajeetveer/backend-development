@@ -3,6 +3,6 @@ const ConnectToDataBase = require("./src/confing/database");
 
 ConnectToDataBase();
 
-app.listen(3000, () => {
+app.listen(5000, () => {
   console.log("The server is running");
 });

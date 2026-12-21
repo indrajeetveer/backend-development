@@ -1,9 +1,11 @@
 const express = require("express");
 require("dotenv").config();
 const usermodel = require("./model/module");
+const cors = require("cors");
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 // post api to stor the data into an databse
 app.post("/api/userData", async (req, res) => {
