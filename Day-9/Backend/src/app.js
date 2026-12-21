@@ -1,0 +1,71 @@
+const express = require("express");
+require("dotenv").config();
+const usermodel = require("./model/module");
+
+const app = express();
+app.use(express.json());
+
+// post api to stor the data into an databse
+app.post("/api/userData", async (req, res) => {
+  const {
+    imgurl,
+    name,
+    position,
+    description,
+    location,
+    email,
+    Projects,
+    followers,
+    Rating,
+  } = req.body;
+
+  const userData = await usermodel.create({
+    imgurl,
+    name,
+    position,
+    description,
+    location,
+    email,
+    Projects,
+    followers,
+    Rating,
+  });
+
+  res.status(201).json({
+    message: "The data is store Succesfully",
+    userData,
+  });
+});
+
+// get api for an get the data from an database
+
+app.get("/api/userData", async (req, res) => {
+  const userData = await usermodel.find();
+  res.status(200).json({
+    message: "The data is recive",
+    userData,
+  });
+});
+
+// patch api  for an modification
+
+app.patch("/api/userData/:id", async (req, res) => {
+  const { location, email } = req.body;
+  const { id } = req.params;
+
+  const updateData = await usermodel.findByIdAndUpdate(
+    id,
+    {
+      location,
+      email,
+    },
+    { new: true },
+  );
+
+  res.status(200).json({
+    message: "The userData is modify",
+    updateData,
+  });
+});
+
+module.exports = app;
