@@ -70,4 +70,17 @@ app.patch("/api/userData/:id", async (req, res) => {
   });
 });
 
+// delete the post
+
+app.delete("/api/userData/:id", async (req, res) => {
+  const { id } = req.params;
+
+  const deleteUser = await usermodel.findByIdAndDelete(id);
+
+  res.status(200).json({
+    message: "The user delete succefully",
+    deleteUser,
+  });
+});
+
 module.exports = app;
