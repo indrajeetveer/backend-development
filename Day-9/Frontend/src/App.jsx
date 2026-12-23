@@ -13,7 +13,7 @@ const App = () => {
   ]);
 
   const getData = async () => {
-    const response = await axiox.get("http://localhost:5000/api/userData");
+    const response = await axiox.get("https://backend-development-4-zgyi.onrender.com/api/userData");
     const data = response.data.userData;
     setuserdata(data);
   };
@@ -27,7 +27,7 @@ const App = () => {
 
     if (editID) {
       axiox
-        .patch(`http://localhost:5000/api/userData/${editID}`, {
+        .patch(`https://backend-development-4-zgyi.onrender.com/api/userData/${editID}`, {
           location: editData.location,
           email: editData.email,
         })
@@ -55,7 +55,7 @@ const App = () => {
       } = e.target.elements;
 
       axiox
-        .post("http://localhost:5000/api/userData", {
+        .post("https://backend-development-4-zgyi.onrender.com/api/userData", {
           imgurl: imgurl.value,
           name: name.value,
           position: position.value,
@@ -75,7 +75,7 @@ const App = () => {
 
   function HandleDelete(id) {
     axiox
-      .delete(`http://localhost:5000/api/userData/${id}`)
+      .delete(`https://backend-development-4-zgyi.onrender.com/api/userData/${id}`)
       .then((res) => {
         console.log(res.data);
         getData();
