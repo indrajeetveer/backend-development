@@ -5,10 +5,12 @@ const App = () => {
   const [userdata, setuserdata] = useState([]);
 
   const [editID, seteditID] = useState(null);
-  const [editData, seteditData] = useState({
-    location: "",
-    email: "",
-  });
+  const [editData, seteditData] = useState([
+    {
+      location: "",
+      email: "",
+    },
+  ]);
 
   const getData = async () => {
     const response = await axiox.get("http://localhost:5000/api/userData");
@@ -23,34 +25,52 @@ const App = () => {
   function handlesubmit(e) {
     e.preventDefault();
 
-    const {
-      imgurl,
-      name,
-      position,
-      description,
-      location,
-      email,
-      Project,
-      followers,
-      Rating,
-    } = e.target.elements;
+    if (editID) {
+      axiox
+        .patch(`http://localhost:5000/api/userData/${editID}`, {
+          location: editData.location,
+          email: editData.email,
+        })
+        .then((res) => {
+          console.log(res.data);
+        });
+      alert("User updated successfully");
 
-    axiox
-      .post("http://localhost:5000/api/userData", {
-        imgurl: imgurl.value,
-        name: name.value,
-        position: position.value,
-        description: description.value,
-        location: location.value,
-        email: email.value,
-        Projects: Project.value,
-        followers: followers.value,
-        Rating: Rating.value,
-      })
-      .then((res) => {
-        console.log(res.data);
-        getData();
+      seteditID(null);
+      seteditData({
+        location: "",
+        email: "",
       });
+    } else {
+      const {
+        imgurl,
+        name,
+        position,
+        description,
+        location,
+        email,
+        Project,
+        followers,
+        Rating,
+      } = e.target.elements;
+
+      axiox
+        .post("http://localhost:5000/api/userData", {
+          imgurl: imgurl.value,
+          name: name.value,
+          position: position.value,
+          description: description.value,
+          location: location.value,
+          email: email.value,
+          Projects: Project.value,
+          followers: followers.value,
+          Rating: Rating.value,
+        })
+        .then((res) => {
+          console.log(res.data);
+          getData();
+        });
+    }
   }
 
   function HandleDelete(id) {
@@ -67,34 +87,35 @@ const App = () => {
 
   function handleEdit(data) {
     seteditID(data._id);
+
     seteditData({
       location: data.location,
       email: data.email,
     });
   }
 
-  const handleUpdate = async (e) => {
-    e.preventDefault();
+  // const handleUpdate = async (e) => {
+  //   e.preventDefault();
 
-    try {
-      await axiox.patch(`http://localhost:5000/api/userData/${editID}`, {
-        location: editData.location,
-        email: editData.email,
-      });
+  //   try {
+  //     await axiox.patch(`http://localhost:5000/api/userData/${editID}`, {
+  //       location: editData.location,
+  //       email: editData.email,
+  //     });
 
-      alert("User updated successfully");
+  //     alert("User updated successfully");
 
-      getData();
+  //     getData();
 
-      seteditID(null);
-      seteditData({
-        location: "",
-        email: "",
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     seteditID(null);
+  //     seteditData({
+  //       location: "",
+  //       email: "",
+  //     });
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   return (
     <>
@@ -131,12 +152,26 @@ const App = () => {
             className="border p-1 rounded"
             type="text"
             name="location"
+            value={editData.location}
+            onChange={(e) => {
+              seteditData({
+                ...editData,
+                location: e.target.value,
+              });
+            }}
             placeholder="Enter the location"
           />
           <input
             className="border p-1 rounded"
             type="email"
             name="email"
+            value={editData.email}
+            onChange={(e) => {
+              seteditData({
+                ...editData,
+                email: e.target.value,
+              });
+            }}
             placeholder="Enter the email"
           />
           <input
@@ -157,11 +192,30 @@ const App = () => {
             name="Rating"
             placeholder="Enter the Rating"
           />
-          <button className="p-1 rounded bg-sky-300 text-white">Submit</button>
+          <button className="p-1 rounded bg-sky-300 text-white">
+            {editID ? "Update user" : "Submit"}
+          </button>
+
+          {editID && (
+            <button
+              type="button"
+              className="p-1 rounded bg-gray-400 text-white"
+              onClick={() => {
+                seteditID(null);
+
+                seteditData({
+                  location: "",
+                  email: "",
+                });
+              }}
+            >
+              Cancel
+            </button>
+          )}
         </form>
 
         {/* PATCH FORM - Update Selected User */}
-        {editID && (
+        {/* {editID && (
           <form onSubmit={handleUpdate}>
             <h2>Edit User Details</h2>
 
@@ -195,7 +249,7 @@ const App = () => {
               Cancel
             </button>
           </form>
-        )}
+        )} */}
 
         {userdata.map((data) => {
           return (
@@ -204,11 +258,19 @@ const App = () => {
               className="relative h-[410px] w-[300px] rounded-xl bg-gray-100"
             >
               <div className="h-[100px] w-[298px] bg-linear-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-t-xl ">
-                <button type="button" onClick={() => HandleDelete(data._id)}>
+                <button
+                  className="rounded p-2 bg-red-600 text-white "
+                  type="button"
+                  onClick={() => HandleDelete(data._id)}
+                >
                   Delete
                 </button>
 
-                <button type="button" onClick={() => handleEdit(data)}>
+                <button
+                  className="rounded p-2 bg-sky-600 text-white "
+                  type="button"
+                  onClick={() => handleEdit(data)}
+                >
                   Edit
                 </button>
               </div>

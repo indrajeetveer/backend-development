@@ -2,10 +2,12 @@ const express = require("express");
 require("dotenv").config();
 const usermodel = require("./model/module");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.use(express.static("./public"));
 
 // post api to stor the data into an databse
 app.post("/api/userData", async (req, res) => {
@@ -81,6 +83,11 @@ app.delete("/api/userData/:id", async (req, res) => {
     message: "The user delete succefully",
     deleteUser,
   });
+});
+
+// uneversal router
+app.use("*name", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "/public/index.html"));
 });
 
 module.exports = app;
