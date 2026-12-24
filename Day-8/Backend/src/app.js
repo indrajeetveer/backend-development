@@ -52,8 +52,9 @@ app.delete("/api/notes/:id", async (req, res) => {
 
 app.patch("/api/notes/:id", async (req, res) => {
   const id = req.params.id;
-  const { description } = req.body;
+  const { title, description } = req.body;
   const updateData = await notesModel.findByIdAndUpdate(id, {
+    title,
     description,
   });
 
@@ -70,7 +71,7 @@ app.patch("/api/notes/:id", async (req, res) => {
 });
 
 // wildcard api
-console.log(__dirname);
+// console.log(__dirname);
 app.use("*name", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "/public/index.html"));
 });
