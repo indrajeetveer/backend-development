@@ -1,0 +1,7 @@
+- In this Day-11_Bcrypt 
+- i am crated an authentication system
+- Regisetr API - to regisetr user and Generated the jwt_token and store in the user cookie 
+- main aim to store the password in encryption formt 
+- for an encryption we used an (bcrypt) - this is an hashing technique
+- after that i implement the login API 
+- login used to send the new token to the user Back 
