@@ -13,7 +13,7 @@ const userSchema = new mongoose.Schema({
     lowercase: true,
   },
   password: {
-    type: true,
+    type: String,
     require: [true, "The password is require"],
   },
   bio: String,
